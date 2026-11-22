@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer components {
+  .btn {
+    @apply h-[74px] w-[222px] cursor-pointer border-0 bg-[#b88e2f] text-[#fff3e3] hover:bg-[#fffefe] hover:text-[#b88e2f] active:bg-[#6f5824] max-sm:h-[60px] max-sm:max-w-full;
+  }
+
+  .btn-cart {
+    @apply w-4/5 cursor-pointer border-0 bg-white p-3 font-bold text-[#b88e2f];
+  }
+
+  .btn-show {
+    @apply mt-5 h-12 w-[245px] border border-[#b88e2f] bg-transparent font-bold text-[#b88e2f] hover:bg-[#b88e2f] hover:text-white;
+  }
+
+  .card {
+    @apply flex flex-col items-center gap-5 font-bold;
+  }
+
+  .card-product {
+    @apply w-[250px] max-w-[280px] flex-[1_1_250px] bg-[#f4f5f7] font-[Arial,sans-serif] max-sm:flex-[1_1_250px];
+  }
+
+  .card-image {
+    @apply relative overflow-hidden;
+  }
+
+  .card-overlay {
+    @apply absolute inset-0 flex flex-col items-center justify-center gap-5;
+    background: rgba(58, 58, 58, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-actions {
+    @apply flex w-full justify-center gap-[10px];
+  }
+
+  .card-actions button {
+    @apply cursor-pointer border-0 bg-transparent p-1 text-xs text-white;
+  }
+
+  .card-content {
+    @apply p-3;
+  }
+
+  .card-content h2 {
+    @apply mb-2 text-xl;
+  }
+
+  .card-content p {
+    @apply mb-2 text-[#898989];
+  }
+
+  .card-content h3 {
+    @apply text-base;
+  }
+}
