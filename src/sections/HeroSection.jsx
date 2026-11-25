@@ -5,7 +5,7 @@ function Hero() {
     <section id="home" className="home w-full">
       <div className="parent-container relative">
         <img
-          className="block h-[clamp(360px,56vw,717px)] w-full object-cover max-sm:h-[520px]"
+          className="block h-[clamp(360px,56vw,717px)] w-full object-cover max-sm:h-130"
           src={heroImage}
           alt="Bright modern living room with Scandinavian furniture"
         />

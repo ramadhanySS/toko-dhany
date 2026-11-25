@@ -51,6 +51,32 @@
 
   .card-content p {
     @apply mb-2 text-[#898989];
+    display: -webkit-box;
+    min-height: 4.05em;
+    overflow: hidden;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .card-content p.is-expanded {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .product-description-action {
+    min-height: 1.5rem;
+  }
+
+  .product-read-more {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: #b88e2f;
+    font: inherit;
+    font-weight: 600;
   }
 
   .card-content h3 {

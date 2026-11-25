@@ -1,10 +1,31 @@
+import { useEffect, useRef, useState } from "react";
+
 export default function ProductCard({ product }) {
-  const { name, description, price, image } = product;
-  const formattedPrice = new Intl.NumberFormat("id-ID", {
+  const { id, name, description, price, image } = product;
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  const [hasOverflow, setHasOverflow] = useState(false);
+  const descriptionRef = useRef(null);
+  const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
+    currency: "USD",
   }).format(price);
+
+  useEffect(() => {
+    if (isDescriptionExpanded) return;
+
+    const element = descriptionRef.current;
+    if (!element) return;
+
+    const checkOverflow = () => {
+      setHasOverflow(element.scrollHeight > element.clientHeight + 1);
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [description, isDescriptionExpanded]);
 
   return (
     <article className="card-product">
@@ -80,7 +101,28 @@ export default function ProductCard({ product }) {
       </div>
       <div className="card-content">
         <h2>{name}</h2>
-        <p>{description}</p>
+        <p
+          id={`product-description-${id}`}
+          ref={descriptionRef}
+          className={isDescriptionExpanded ? "is-expanded" : ""}
+        >
+          {description}
+        </p>
+        <div className="product-description-action">
+          {(hasOverflow || isDescriptionExpanded) && (
+            <button
+              className="product-read-more"
+              type="button"
+              aria-controls={`product-description-${id}`}
+              aria-expanded={isDescriptionExpanded}
+              onClick={() =>
+                setIsDescriptionExpanded((isExpanded) => !isExpanded)
+              }
+            >
+              {isDescriptionExpanded ? "Read less" : "... Read more"}
+            </button>
+          )}
+        </div>
         <h3>{formattedPrice}</h3>
       </div>
     </article>
