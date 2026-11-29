@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import logo from "../../assets/images/logo.png";
 import AppLink from "../common/AppLink";
+import ProductSearch from "../common/ProductSearch";
 import AccountSidebar from "../auth/AccountSidebar";
 import { useAuth } from "../../context/AuthContext";
 import { useShop } from "../../context/ShopContext";
@@ -11,6 +12,8 @@ function NavBar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [isAccountSidebarOpen, setIsAccountSidebarOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const closeSearch = useCallback(() => setIsSearchOpen(false), []);
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const isShopPage = path === "/shop";
   const isHomePage = path === "/";
@@ -87,7 +90,14 @@ function NavBar() {
             </svg>
           </AppLink>
         )}
-        <button className="nav-icon" type="button" aria-label="Search">
+        <button
+          className="nav-icon"
+          type="button"
+          aria-label="Search products"
+          aria-expanded={isSearchOpen}
+          aria-controls={isSearchOpen ? "product-search-dialog" : undefined}
+          onClick={() => setIsSearchOpen(true)}
+        >
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m15.5 15.5 5 5" />
@@ -123,6 +133,9 @@ function NavBar() {
           onClose={() => setIsAccountSidebarOpen(false)}
           onLogout={handleLogout}
         />
+      ) : null}
+      {isSearchOpen ? (
+        <ProductSearch onClose={closeSearch} />
       ) : null}
     </nav>
   );

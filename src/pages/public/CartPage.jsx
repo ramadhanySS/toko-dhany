@@ -60,10 +60,7 @@ export default function CartPage() {
                           aria-label={`Decrease ${product.name ?? product.title} quantity`}
                           disabled={product.quantity <= 1}
                           onClick={() =>
-                            updateCartQuantity(
-                              product.id,
-                              product.quantity - 1,
-                            )
+                            updateCartQuantity(product.id, product.quantity - 1)
                           }
                         >
                           −
@@ -73,10 +70,7 @@ export default function CartPage() {
                           type="button"
                           aria-label={`Increase ${product.name ?? product.title} quantity`}
                           onClick={() =>
-                            updateCartQuantity(
-                              product.id,
-                              product.quantity + 1,
-                            )
+                            updateCartQuantity(product.id, product.quantity + 1)
                           }
                         >
                           +
@@ -109,9 +103,18 @@ export default function CartPage() {
               <span>Total</span>
               <strong>{formatCurrency(subtotal)}</strong>
             </p>
-            <AppLink className="shop-primary-button" to="/shop">
-              Continue Shopping
-            </AppLink>
+            <div className="flex justify-around gap-2">
+              <AppLink className="shop-primary-button" to="/shop">
+                Continue Shopping
+              </AppLink>
+              <button
+                className="shop-primary-button disabled:cursor-not-allowed disabled:border-gray-300 disabled:bg-gray-300 disabled:text-gray-500"
+                type="button"
+                disabled
+              >
+                Check Out
+              </button>
+            </div>
           </aside>
         </section>
       )}
