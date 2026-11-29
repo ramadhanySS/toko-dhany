@@ -1,4 +1,5 @@
 import heroImage from "../assets/images/scandinavian-interior-mockup-wall-decal-background 1.png";
+import AppLink from "../components/common/AppLink";
 
 function Hero() {
   return (
@@ -17,9 +18,12 @@ function Hero() {
           <p>
             Find furniture that fits your space and feels right at home.
           </p>
-          <button className="btn" type="button">
+          <AppLink
+            className="btn inline-flex items-center justify-center no-underline"
+            to="/shop"
+          >
             Buy Now
-          </button>
+          </AppLink>
         </div>
       </div>
     </section>

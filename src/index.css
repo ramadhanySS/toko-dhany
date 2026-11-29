@@ -18,7 +18,7 @@
   }
 
   .card-product {
-    @apply w-[250px] max-w-[280px] flex-[1_1_250px] bg-[#f4f5f7] font-[Arial,sans-serif] max-sm:flex-[1_1_250px];
+    @apply w-full max-w-[280px] bg-[#f4f5f7] font-[Arial,sans-serif];
   }
 
   .card-image {
