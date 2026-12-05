@@ -7,12 +7,15 @@ import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import AboutPage from "../pages/public/AboutPage";
 import CartPage from "../pages/public/CartPage";
+import CheckoutPage from "../pages/public/CheckoutPage";
 import ComparePage from "../pages/public/ComparePage";
 import ContactPage from "../pages/public/ContactPage";
 import HomePage from "../pages/public/HomePage";
 import ProductDetailsPage from "../pages/public/ProductDetailsPage";
 import ShopPage from "../pages/public/ShopPage";
 import WishlistPage from "../pages/public/WishlistPage";
+import AdminLayout from "../layouts/AdminLayout";
+import Dashboard from "../pages/admin/Dashboard";
 import { NavigationContext } from "./NavigationContext";
 
 function getPathname() {
@@ -20,6 +23,9 @@ function getPathname() {
 }
 
 function getPage(path) {
+  if (path === "/admin" || path === "/admin/dashboard") {
+    return <Dashboard />;
+  }
   if (path === "/login") {
     return (
       <AuthLayout variant="login">
@@ -38,6 +44,7 @@ function getPage(path) {
   if (path === "/about") return <AboutPage />;
   if (path === "/contact") return <ContactPage />;
   if (path === "/cart") return <CartPage />;
+  if (path === "/checkout") return <CheckoutPage />;
   if (path === "/compare") return <ComparePage />;
   if (path === "/wishlist") return <WishlistPage />;
 
@@ -76,12 +83,17 @@ export default function AppRouter() {
   }, []);
   const page = getPage(path);
   const isAuthPage = path === "/login" || path === "/register";
+  const isAdminPage = path === "/admin" || path === "/admin/dashboard";
 
   return (
     <NavigationContext.Provider value={navigate}>
       <AuthProvider>
         <ShopProvider>
-          {isAuthPage ? page : <MainLayout>{page}</MainLayout>}
+          {isAuthPage
+            ? page
+            : isAdminPage
+              ? <AdminLayout>{page}</AdminLayout>
+              : <MainLayout>{page}</MainLayout>}
         </ShopProvider>
       </AuthProvider>
     </NavigationContext.Provider>

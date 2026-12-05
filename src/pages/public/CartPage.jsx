@@ -107,13 +107,9 @@ export default function CartPage() {
               <AppLink className="shop-primary-button" to="/shop">
                 Continue Shopping
               </AppLink>
-              <button
-                className="shop-primary-button disabled:cursor-not-allowed disabled:border-gray-300 disabled:bg-gray-300 disabled:text-gray-500"
-                type="button"
-                disabled
-              >
+              <AppLink className="shop-primary-button" to="/checkout">
                 Check Out
-              </button>
+              </AppLink>
             </div>
           </aside>
         </section>
