@@ -2,14 +2,16 @@ import AppLink from "../common/AppLink";
 import AdminIcon from "./AdminIcon";
 
 const navigationItems = [
-  { label: "Dashboard", icon: "grid", active: true },
-  { label: "Produk", icon: "package" },
+  { label: "Dashboard", icon: "grid", to: "/admin/dashboard" },
+  { label: "Produk", icon: "package", to: "/admin/products" },
   { label: "Pesanan", icon: "shoppingBag" },
   { label: "Pelanggan", icon: "users" },
   { label: "Pengaturan", icon: "settings" },
 ];
 
 export default function AdminSidebar({ isOpen, onNavigate }) {
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+
   return (
     <aside className={`admin-sidebar${isOpen ? " is-open" : ""}`}>
       <AppLink className="admin-sidebar__brand" to="/" aria-label="Furniro home">
@@ -22,19 +24,25 @@ export default function AdminSidebar({ isOpen, onNavigate }) {
 
       <div className="admin-sidebar__section-label">MENU UTAMA</div>
       <nav className="admin-sidebar__nav" aria-label="Navigasi admin">
-        {navigationItems.map((item) =>
-          item.active ? (
+        {navigationItems.map((item) => {
+          if (item.to) {
+            const isActive = currentPath === item.to;
+
+            return (
             <AppLink
               key={item.label}
-              className="admin-sidebar__link is-active"
-              to="/admin/dashboard"
-              aria-current="page"
+              className={`admin-sidebar__link${isActive ? " is-active" : ""}`}
+              to={item.to}
+              aria-current={isActive ? "page" : undefined}
               onClick={onNavigate}
             >
               <AdminIcon name={item.icon} />
               <span>{item.label}</span>
             </AppLink>
-          ) : (
+            );
+          }
+
+          return (
             <span
               key={item.label}
               className="admin-sidebar__link is-unavailable"
@@ -44,8 +52,8 @@ export default function AdminSidebar({ isOpen, onNavigate }) {
               <AdminIcon name={item.icon} />
               <span>{item.label}</span>
             </span>
-          ),
-        )}
+          );
+        })}
       </nav>
 
       <div className="admin-sidebar__bottom">

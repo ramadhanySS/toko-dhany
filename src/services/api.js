@@ -40,6 +40,47 @@ export async function getProductById(id, { signal } = {}) {
   return product;
 }
 
+export async function updateProduct(id, product, { signal } = {}) {
+  const response = await fetch(
+    `${API_URL}/products/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(product),
+      signal,
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Gagal memperbarui produk (HTTP ${response.status}).`);
+  }
+
+  const updatedProduct = await response.json();
+
+  if (
+    !updatedProduct ||
+    typeof updatedProduct !== "object" ||
+    Array.isArray(updatedProduct)
+  ) {
+    throw new Error("Server produk mengembalikan data yang tidak valid.");
+  }
+
+  return updatedProduct;
+}
+
+export async function deleteProduct(id, { signal } = {}) {
+  const response = await fetch(
+    `${API_URL}/products/${encodeURIComponent(id)}`,
+    { method: "DELETE", signal },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Gagal menghapus produk (HTTP ${response.status}).`);
+  }
+
+  return response.status;
+}
+
 export async function getCategories({ signal } = {}) {
   const categories = await fetchApi("/products/categories", signal);
 

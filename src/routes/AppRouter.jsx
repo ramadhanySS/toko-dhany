@@ -16,6 +16,7 @@ import ShopPage from "../pages/public/ShopPage";
 import WishlistPage from "../pages/public/WishlistPage";
 import AdminLayout from "../layouts/AdminLayout";
 import Dashboard from "../pages/admin/Dashboard";
+import ProductsPage from "../pages/admin/ProductsPage";
 import { NavigationContext } from "./NavigationContext";
 
 function getPathname() {
@@ -25,6 +26,9 @@ function getPathname() {
 function getPage(path) {
   if (path === "/admin" || path === "/admin/dashboard") {
     return <Dashboard />;
+  }
+  if (path === "/admin/products") {
+    return <ProductsPage />;
   }
   if (path === "/login") {
     return (
@@ -83,7 +87,10 @@ export default function AppRouter() {
   }, []);
   const page = getPage(path);
   const isAuthPage = path === "/login" || path === "/register";
-  const isAdminPage = path === "/admin" || path === "/admin/dashboard";
+  const isAdminPage =
+    path === "/admin" ||
+    path === "/admin/dashboard" ||
+    path === "/admin/products";
 
   return (
     <NavigationContext.Provider value={navigate}>

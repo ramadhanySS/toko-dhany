@@ -64,6 +64,19 @@ function NavBar() {
         >
           Contact
         </AppLink>
+        {user?.role === "admin" ? (
+          <AppLink
+            className="text-black no-underline"
+            to="/admin/dashboard"
+            aria-current={
+              path === "/admin" || path === "/admin/dashboard"
+                ? "page"
+                : undefined
+            }
+          >
+            Dashboard
+          </AppLink>
+        ) : null}
       </div>
       <div className="icon-section flex items-center gap-[clamp(12px,2vw,20px)]">
         {user ? (
