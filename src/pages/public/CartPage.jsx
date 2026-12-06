@@ -1,10 +1,12 @@
 import AppLink from "../../components/common/AppLink";
 import PageBanner from "../../components/common/PageBanner";
 import ShopBenefits from "../../components/shop/ShopBenefits";
+import { useAuth } from "../../context/AuthContext";
 import { useShop } from "../../context/ShopContext";
 import formatCurrency from "../../utils/formatCurrency";
 
 export default function CartPage() {
+  const { user } = useAuth();
   const { cart, removeFromCart, updateCartQuantity } = useShop();
   const subtotal = cart.reduce(
     (total, product) => total + product.price * product.quantity,
@@ -107,7 +109,10 @@ export default function CartPage() {
               <AppLink className="shop-primary-button" to="/shop">
                 Continue Shopping
               </AppLink>
-              <AppLink className="shop-primary-button" to="/checkout">
+              <AppLink
+                className="shop-primary-button"
+                to={user ? "/checkout" : "/login"}
+              >
                 Check Out
               </AppLink>
             </div>

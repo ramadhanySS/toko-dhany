@@ -11,7 +11,7 @@ export function SalesOverview() {
         </div>
       </div>
       <div className="admin-empty-chart">
-        Grafik akan tampil jika Dummy API menyediakan data transaksi.
+        Tinjauan performa kurasi, pesanan eksklusif klien, dan integrasi konsultasi desain studio bulan ini.
       </div>
     </section>
   );

@@ -14,7 +14,13 @@ export async function getProducts({ signal, limit, category } = {}) {
   const path = category
     ? `/products/category/${encodeURIComponent(category)}`
     : "/products";
-  const query = limit ? `?limit=${limit}` : "";
+  const params = new URLSearchParams();
+
+  if (limit != null) {
+    params.set("limit", limit);
+  }
+
+  const query = params.toString() ? `?${params}` : "";
   const products = await fetchApi(`${path}${query}`, signal);
 
   if (!Array.isArray(products)) {
