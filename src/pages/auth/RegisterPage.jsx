@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLink from "../../components/common/AppLink";
 import SocialAuthButtons from "../../components/auth/SocialAuthButtons";
+import { sendFakeStoreRegistrationTest } from "../../services/authService";
 
 const initialForm = {
   fullName: "",
@@ -31,6 +32,7 @@ export default function RegisterPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const passwordChecks = getPasswordChecks(form.password);
   const passwordStrength = passwordChecks.filter((check) => check.valid).length;
@@ -78,7 +80,7 @@ export default function RegisterPage() {
     );
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     setTouched({
       fullName: true,
@@ -89,8 +91,23 @@ export default function RegisterPage() {
       termsAccepted: true,
     });
 
-    if (Object.values(errors).some(Boolean)) return;
-    showUnavailableMessage();
+    if (Object.values(errors).some(Boolean) || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setMessage("");
+
+    try {
+      const createdUser = await sendFakeStoreRegistrationTest();
+      setMessage(
+        `Request FakeStoreAPI berhasil (ID ${createdUser.id}). Data contoh tidak tersimpan permanen.`,
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Pendaftaran gagal. Coba lagi.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function fieldError(name) {
@@ -106,7 +123,8 @@ export default function RegisterPage() {
       <p className="auth-kicker">MULAI BERSAMA FURNIRO</p>
       <h1>Buat akun baru</h1>
       <p className="auth-description">
-        Bergabung untuk menyimpan inspirasi dan produk favorit Anda.
+        Mode uji FakeStoreAPI: data formulir tidak dikirim. Tombol hanya
+        mengirim data akun contoh dan hasilnya tidak tersimpan permanen.
       </p>
 
       <SocialAuthButtons onUnavailable={showUnavailableMessage} />
@@ -308,9 +326,10 @@ export default function RegisterPage() {
         <button
           className="auth-submit auth-field--full"
           type="submit"
-          disabled={!isFormComplete}
+          disabled={!isFormComplete || isSubmitting}
         >
-          Buat Akun <span aria-hidden="true">→</span>
+          {isSubmitting ? "Mengirim data uji..." : "Kirim Data Uji"}{" "}
+          {!isSubmitting ? <span aria-hidden="true">→</span> : null}
         </button>
         {message ? (
           <p className="auth-message auth-field--full" role="status">

@@ -1,4 +1,5 @@
-import { authenticateUser, getUsers } from "./api";
+import { authenticateUser, createUser, getUsers } from "./api";
+import { demoAccounts } from "../data/homeData";
 
 const SESSION_STORAGE_KEY = "toko-dhany-auth-session";
 
@@ -10,7 +11,9 @@ function createProfile(user) {
   const fullName =
     nameParts
       .filter((part) => typeof part === "string" && part.trim())
-      .join(" ") || user.username;
+      .join(" ") ||
+    (typeof user.fullName === "string" && user.fullName.trim()) ||
+    user.username;
 
   return {
     id: Number.isInteger(user.id) ? user.id : null,
@@ -18,6 +21,7 @@ function createProfile(user) {
     email: user.email,
     fullName,
     phone: typeof user.phone === "string" ? user.phone : "",
+    role: user.role === "admin" ? "admin" : "user",
   };
 }
 
@@ -34,6 +38,21 @@ function isValidSession(session) {
 
 export async function loginWithEmail(email, password, { signal } = {}) {
   const normalizedEmail = email.trim().toLowerCase();
+  const demoAccount = demoAccounts.find(
+    (account) => account.email.toLowerCase() === normalizedEmail,
+  );
+
+  if (demoAccount) {
+    if (password !== demoAccount.password) {
+      throw new Error("Email atau kata sandi tidak valid.");
+    }
+
+    return {
+      token: "demo-admin-session",
+      user: createProfile(demoAccount),
+    };
+  }
+
   const users = await getUsers({ signal });
   const account = users.find(
     (user) => user.email.trim().toLowerCase() === normalizedEmail,
@@ -46,6 +65,26 @@ export async function loginWithEmail(email, password, { signal } = {}) {
   const token = await authenticateUser(account.username, password, { signal });
 
   return { token, user: createProfile(account) };
+}
+
+export async function sendFakeStoreRegistrationTest() {
+  const demoId = `${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
+  const createdUser = await createUser({
+    username: `demo_user_${demoId}`,
+    email: `demo.${demoId}@example.com`,
+    password: `Demo-${demoId}-Pass1!`,
+    name: { firstname: "Demo", lastname: "User" },
+    phone: "0000000000",
+    address: {
+      city: "Demo City",
+      street: "Demo Street",
+      number: 1,
+      zipcode: "00000",
+      geolocation: { lat: "0", long: "0" },
+    },
+  });
+
+  return { id: createdUser.id };
 }
 
 export function getStoredAuthSession() {
@@ -78,6 +117,7 @@ export function getStoredAuthSession() {
           ? session.user.fullName
           : session.user.username,
       phone: typeof session.user.phone === "string" ? session.user.phone : "",
+      role: session.user.role === "admin" ? "admin" : "user",
     },
   };
 }

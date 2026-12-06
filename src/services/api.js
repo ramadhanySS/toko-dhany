@@ -1,7 +1,7 @@
 const API_URL = "https://fakestoreapi.com";
 
-async function fetchApi(path, signal) {
-  const response = await fetch(`${API_URL}${path}`, { signal });
+async function fetchApi(path) {
+  const response = await fetch(`${API_URL}${path}`);
 
   if (!response.ok) {
     throw new Error(`Gagal mengambil data (HTTP ${response.status}).`);
@@ -69,6 +69,32 @@ export async function getUsers({ signal } = {}) {
   }
 
   return users;
+}
+
+export async function createUser(user, { signal } = {}) {
+  const response = await fetch(`${API_URL}/users`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user),
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Layanan pendaftaran gagal (HTTP ${response.status}).`);
+  }
+
+  const createdUser = await response.json();
+
+  if (
+    !createdUser ||
+    typeof createdUser !== "object" ||
+    Array.isArray(createdUser) ||
+    !Number.isInteger(createdUser.id)
+  ) {
+    throw new Error("Server pendaftaran mengembalikan data yang tidak valid.");
+  }
+
+  return createdUser;
 }
 
 export async function authenticateUser(username, password, { signal } = {}) {

@@ -27,21 +27,21 @@ export default function ShopPage() {
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadCategories() {
       setCategoriesLoading(true);
       setCategoriesError("");
 
       try {
-        const data = await getCategories({ signal: controller.signal });
-        setCategories(data);
+        const data = await getCategories();
+        if (!ignore) setCategories(data);
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setCategoriesError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setCategoriesLoading(false);
         }
       }
@@ -49,11 +49,13 @@ export default function ShopPage() {
 
     loadCategories();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [categoryRetry]);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadProducts() {
       setLoading(true);
@@ -61,21 +63,22 @@ export default function ShopPage() {
 
       try {
         const data = await getShopProducts({
-          signal: controller.signal,
           category,
           page,
           pageSize,
         });
-        setProducts(data);
-        if (page === 1) {
-          setTotalResults(data.length);
+        if (!ignore) {
+          setProducts(data);
+          if (page === 1) {
+            setTotalResults(data.length);
+          }
         }
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
@@ -83,7 +86,9 @@ export default function ShopPage() {
 
     loadProducts();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [category, page, pageSize, retryCount]);
 
   const sortedProducts = [...products].sort((first, second) => {

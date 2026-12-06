@@ -11,23 +11,21 @@ export default function ProductDetailsPage({ productId }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadProduct() {
       setLoading(true);
       setError("");
 
       try {
-        const data = await getProductById(productId, {
-          signal: controller.signal,
-        });
-        setProduct({ ...data, name: data.title });
+        const data = await getProductById(productId);
+        if (!ignore) setProduct({ ...data, name: data.title });
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
@@ -35,7 +33,9 @@ export default function ProductDetailsPage({ productId }) {
 
     loadProduct();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [productId]);
 
   return (

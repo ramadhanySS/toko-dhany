@@ -45,8 +45,8 @@ export default function LoginPage() {
     setMessage("");
 
     try {
-      await login(form.email, form.password);
-      navigate("/");
+      const user = await login(form.email, form.password);
+      navigate(user.role === "admin" ? "/admin/dashboard" : "/");
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : "Login gagal. Coba lagi.",

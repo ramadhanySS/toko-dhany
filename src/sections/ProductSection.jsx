@@ -15,7 +15,7 @@ function ProductSection() {
     useState(PRODUCTS_PER_PAGE);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadProducts() {
       setLoading(true);
@@ -23,19 +23,20 @@ function ProductSection() {
 
       try {
         const data = await getProducts({
-          signal: controller.signal,
           limit: productLimit,
         });
-        setProducts(data);
-        if (productLimit > INITIAL_FETCH_LIMIT) {
-          setVisibleProductCount(data.length);
+        if (!ignore) {
+          setProducts(data);
+          if (productLimit > INITIAL_FETCH_LIMIT) {
+            setVisibleProductCount(data.length);
+          }
         }
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
@@ -43,7 +44,9 @@ function ProductSection() {
 
     loadProducts();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [productLimit, retryCount]);
 
   return (

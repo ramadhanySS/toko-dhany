@@ -9,7 +9,7 @@ function Categories() {
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadCategories() {
       setLoading(true);
@@ -17,8 +17,8 @@ function Categories() {
 
       try {
         const [categoryNames, products] = await Promise.all([
-          getCategories({ signal: controller.signal }),
-          getProducts({ signal: controller.signal }),
+          getCategories(),
+          getProducts(),
         ]);
         const categoryCards = categoryNames.map((name) => {
           const product = products.find((item) => item.category === name);
@@ -29,14 +29,16 @@ function Categories() {
 
           return { name, image: product.image };
         });
-
-        setCategories(categoryCards);
+        if (!ignore) {
+          setCategories(categoryCards);
+        }
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
+        
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
@@ -44,7 +46,9 @@ function Categories() {
 
     loadCategories();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [retryCount]);
 
   function scrollCategories(direction) {

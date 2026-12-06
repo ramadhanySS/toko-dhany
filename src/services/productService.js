@@ -1,7 +1,7 @@
 import { getProducts } from "./api";
 
-export function getShopProducts({ signal, category, page, pageSize }) {
-  const options = { signal };
+export function getShopProducts({ category, page, pageSize }) {
+  const options = {};
 
   if (category !== "all") {
     options.category = category;

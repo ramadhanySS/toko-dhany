@@ -13,21 +13,21 @@ export default function ProductSearch({ onClose }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadProducts() {
       setIsLoading(true);
       setError("");
 
       try {
-        const data = await getProducts({ signal: controller.signal });
-        setProducts(data);
+        const data = await getProducts();
+        if (!ignore) setProducts(data);
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setIsLoading(false);
         }
       }
@@ -42,7 +42,7 @@ export default function ProductSearch({ onClose }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      controller.abort();
+      ignore = true;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose, retryCount]);

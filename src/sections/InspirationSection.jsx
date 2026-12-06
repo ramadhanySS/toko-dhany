@@ -9,7 +9,7 @@ function InspirationSection() {
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadInspiration() {
       setLoading(true);
@@ -17,25 +17,26 @@ function InspirationSection() {
 
       try {
         const products = await getProducts({
-          signal: controller.signal,
           limit: 4,
         });
 
-        setSlides(
-          products.map((product) => ({
-            id: product.id,
-            image: product.image,
-            alt: product.title,
-            room: product.category,
-            title: product.title,
-          })),
-        );
+        if (!ignore) {
+          setSlides(
+            products.map((product) => ({
+              id: product.id,
+              image: product.image,
+              alt: product.title,
+              room: product.category,
+              title: product.title,
+            })),
+          );
+        }
       } catch (requestError) {
-        if (requestError.name !== "AbortError") {
+        if (!ignore) {
           setError(requestError.message);
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
@@ -43,7 +44,9 @@ function InspirationSection() {
 
     loadInspiration();
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [retryCount]);
 
   return (
