@@ -40,6 +40,32 @@ export async function getProductById(id, { signal } = {}) {
   return product;
 }
 
+export async function createProduct(product, { signal } = {}) {
+  const response = await fetch(`${API_URL}/products`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(product),
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Gagal menambahkan produk (HTTP ${response.status}).`);
+  }
+
+  const createdProduct = await response.json();
+
+  if (
+    !createdProduct ||
+    typeof createdProduct !== "object" ||
+    Array.isArray(createdProduct) ||
+    !Number.isInteger(createdProduct.id)
+  ) {
+    throw new Error("Server produk mengembalikan data yang tidak valid.");
+  }
+
+  return createdProduct;
+}
+
 export async function updateProduct(id, product, { signal } = {}) {
   const response = await fetch(
     `${API_URL}/products/${encodeURIComponent(id)}`,
