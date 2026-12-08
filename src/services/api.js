@@ -175,7 +175,7 @@ export async function authenticateUser(username, password, { signal } = {}) {
   if (!response.ok) {
     if ([400, 401, 403].includes(response.status)) {
       throw new Error("Email atau kata sandi tidak valid.");
-    }
+      }
 
     throw new Error(`Layanan login gagal (HTTP ${response.status}).`);
   }

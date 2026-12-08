@@ -150,6 +150,13 @@ export function ShopProvider({ children }) {
     [updateShopData],
   );
 
+  const clearCart = useCallback(() => {
+    updateShopData((data) => ({
+      ...data,
+      cart: [],
+    }));
+  }, [updateShopData]);
+
   const toggleCompare = useCallback(
     (product) => {
       updateShopData((data) => ({
@@ -208,6 +215,7 @@ export function ShopProvider({ children }) {
       addToCart,
       updateCartQuantity,
       removeFromCart,
+      clearCart,
       toggleCompare,
       removeFromCompare,
       toggleFavorite,
@@ -225,6 +233,7 @@ export function ShopProvider({ children }) {
       addToCart,
       updateCartQuantity,
       removeFromCart,
+      clearCart,
       toggleCompare,
       removeFromCompare,
       toggleFavorite,

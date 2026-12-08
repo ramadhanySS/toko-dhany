@@ -1,61 +1,92 @@
 # Furniro | Toko Dhany
 
-Aplikasi storefront furnitur responsif yang dibuat menggunakan React, Vite, dan Tailwind CSS. Data produk dan kategori diambil dari [Fake Store API](https://fakestoreapi.com/).
+Aplikasi storefront furnitur responsif berbasis React dan Vite. Data katalog diambil dari
+[Fake Store API](https://fakestoreapi.com/), sedangkan sesi dan data belanja demo disimpan
+di `localStorage` browser.
 
 ## Fitur
 
-- Halaman Home dengan produk, kategori, dan inspirasi.
-- Shop dengan pencarian/filter, pagination, dan detail produk.
-- Aksi produk: add to cart, compare, wishlist, dan share.
-- Cart, compare, dan wishlist tersimpan terpisah untuk setiap akun pada browser yang digunakan.
-- Login demo menggunakan Fake Store API.
+- Beranda dengan katalog unggulan, kategori, dan section inspirasi.
+- Pencarian, filter kategori, pagination, dan halaman detail produk.
+- Keranjang belanja, wishlist, dan perbandingan produk.
+- Checkout dalam mode demo beserta ringkasan pesanan.
 - Halaman About dan Contact.
-
-> Pendaftaran akun, login sosial, pemulihan kata sandi, dan pengiriman formulir Contact belum terhubung ke backend. Login yang tersedia menggunakan akun demo dari Fake Store API.
+- Login pengguna melalui Fake Store API.
+- Akun admin demo untuk mengakses dashboard dan pengelolaan katalog.
+- CRUD produk demonstrasi terhadap endpoint Fake Store API.
 
 ## Teknologi
 
 - React
 - Vite
 - Tailwind CSS
+- Oxlint
 - Fake Store API
 
-## Menjalankan proyek
+## Persyaratan
 
-Pastikan Node.js dan npm sudah terpasang, lalu jalankan dari folder proyek:
+- Node.js 20 atau versi yang lebih baru
+- npm
+
+## Instalasi dan menjalankan
+
+Masuk ke folder proyek, kemudian jalankan:
 
 ```sh
+cd toko-dhany
 npm install
 npm run dev
 ```
 
-Vite akan menampilkan alamat lokal aplikasi di terminal.
+Secara default, Vite berjalan pada `http://localhost:3000`.
 
-## Perintah lain
+## Perintah proyek
 
 ```sh
-npm run build    # Membuat build produksi di folder dist
-npm run lint     # Menjalankan Oxlint
-npm run preview  # Menjalankan preview build produksi
+npm run dev      # Menjalankan server pengembangan
+npm run build    # Membuat build produksi ke folder dist
+npm run lint     # Menjalankan pemeriksaan Oxlint
+npm run preview  # Menjalankan hasil build secara lokal
 ```
 
-Jalankan `npm run build` sebelum `npm run preview`.
+## Akun demo admin
+
+Gunakan akun berikut untuk membuka halaman admin:
+
+| Email | Kata sandi |
+| `john@gmail.com` | `johnd` | - User
+| `admin@furniro.local` | `Admin123!` | - Admin
+
+Setelah login, pengguna admin diarahkan ke `/admin/dashboard`.
 
 ## Rute aplikasi
 
 | Rute | Halaman |
 | --- | --- |
-| `/` | Home |
-| `/shop` | Shop |
+| `/` | Beranda |
+| `/shop` | Katalog produk |
 | `/product/:id` | Detail produk |
 | `/cart` | Keranjang |
+| `/checkout` | Checkout demo |
 | `/compare` | Perbandingan produk |
 | `/wishlist` | Produk favorit |
-| `/about` | About |
-| `/contact` | Contact |
+| `/about` | Tentang |
+| `/contact` | Kontak |
 | `/login` | Login |
-| `/register` | Register |
+| `/register` | Registrasi |
+| `/admin/dashboard` | Dashboard admin |
+| `/admin/products` | Pengelolaan produk admin |
 
-## Penyimpanan akun
+## Penyimpanan data
 
-Sesi login dan data belanja disimpan di `localStorage` browser. Cart, compare, dan wishlist diisolasi berdasarkan akun, sehingga akun lain di browser yang sama tidak melihat data tersebut. Data ini hanya tersedia di browser/perangkat tempat pengguna login; belum disinkronkan ke server.
+- Sesi login disimpan dengan key `toko-dhany-auth-session`.
+- Keranjang, wishlist, dan daftar perbandingan disimpan terpisah untuk setiap akun.
+- Data akun dan belanja disimpan di `localStorage` pada browser perangkat pengguna.
+- Data tidak disinkronkan ke database.
+
+## Batasan demo
+
+- Pendaftaran hanya mengirim data pengguna contoh ke Fake Store API; data formulir pengguna tidak dibuat sebagai akun permanen.
+- Login sosial, pemulihan kata sandi, dan pengiriman formulir Contact belum terhubung ke backend.
+- Operasi tambah, ubah, dan hapus produk adalah request demonstrasi ke Fake Store API.
+- Perubahan produk dan transaksi tidak tersimpan permanen di server API.

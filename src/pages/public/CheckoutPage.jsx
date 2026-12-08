@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AppLink from "../../components/common/AppLink";
 import PageBanner from "../../components/common/PageBanner";
 import ShopBenefits from "../../components/shop/ShopBenefits";
 import { useShop } from "../../context/ShopContext";
+import { useNavigate } from "../../routes/NavigationContext";
 import formatCurrency from "../../utils/formatCurrency";
 
 const initialBillingForm = {
@@ -47,10 +48,12 @@ const paymentOptions = [
 ];
 
 export default function CheckoutPage() {
-  const { cart } = useShop();
+  const { cart, clearCart } = useShop();
+  const navigate = useNavigate();
   const [form, setForm] = useState(initialBillingForm);
   const [touched, setTouched] = useState({});
   const [paymentMethod, setPaymentMethod] = useState("bank-transfer");
+  const [orderSuccess, setOrderSuccess] = useState(null);
   const subtotal = cart.reduce(
     (total, product) => total + product.price * product.quantity,
     0,
@@ -118,7 +121,24 @@ export default function CheckoutPage() {
         {},
       ),
     );
+
+    const hasErrors = requiredBillingFields.some((field) => errors[field]);
+    if (hasErrors || cart.length === 0) return;
+
+    const orderNumber = `FR-${Date.now().toString().slice(-8)}`;
+    setOrderSuccess(orderNumber);
+    clearCart();
   }
+
+  useEffect(() => {
+    if (!orderSuccess) return undefined;
+
+    const redirectTimer = window.setTimeout(() => {
+      navigate("/shop");
+    }, 2500);
+
+    return () => window.clearTimeout(redirectTimer);
+  }, [navigate, orderSuccess]);
 
   return (
     <div className="checkout-page">
@@ -300,22 +320,37 @@ export default function CheckoutPage() {
                 </label>
               ))}
             </fieldset>
-
-            <p className="checkout-privacy">
-              Data yang kamu isi belum dikirim atau disimpan. Layanan checkout
-              dan pembayaran belum terhubung.
-            </p>
             <button
               className="checkout-place-order"
               type="submit"
-              disabled
-              title="Checkout belum terhubung ke backend"
             >
               Place order
             </button>
           </aside>
         </form>
       )}
+
+      {orderSuccess ? (
+        <div className="order-success-backdrop" role="presentation">
+          <section
+            className="order-success-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="order-success-title"
+          >
+            <div className="order-success-icon" aria-hidden="true">✓</div>
+            <h2 id="order-success-title">Pesanan telah dibuat</h2>
+            <p>Nomor pesanan <strong>{orderSuccess}</strong></p>
+            <p className="order-success-note">Kamu akan kembali ke halaman Shop.</p>
+            <button
+              type="button"
+              onClick={() => navigate("/shop")}
+            >
+              Kembali ke Shop
+            </button>
+          </section>
+        </div>
+      ) : null}
 
       <ShopBenefits />
     </div>
