@@ -4,7 +4,7 @@ Aplikasi storefront furnitur responsif berbasis React dan Vite. Data katalog dia
 [Fake Store API](https://fakestoreapi.com/), sedangkan sesi dan data belanja demo disimpan
 di `localStorage` browser.
 Dan refetensi design dari
-[eCommerce Website | Web Page Design | UI KIT | Interior Landing Page (Community)](https://www.figma.com/design/lbshOUn5YYGP9aTwydx4NV/eCommerce-Website-%7C-Web-Page-Design-%7C-UI-KIT-%7C-Interior-Landing-Page--Community-?node-id=0-1&t=iNkwlidJUzUpLk5D-0), sedangkan bagian login, register, dan Dashboard menggunakan STICH untuk mendesign tampilannya.
+[eCommerce Website | Web Page Design | UI KIT | Interior Landing Page (Community)](https://www.figma.com/design/lbshOUn5YYGP9aTwydx4NV/eCommerce-Website-%7C-Web-Page-Design-%7C-UI-KIT-%7C-Interior-Landing-Page--Community-?node-id=0-1&t=iNkwlidJUzUpLk5D-0), sedangkan bagian login, register, dan Dashboard menggunakan [STICH](https://stitch.google.com/projects/8759139990007662653) untuk mendesign tampilannya.
 
 Demo : [Furniro | Toko Dhany](https://toko-dhany.netlify.app/)
 
