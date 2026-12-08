@@ -58,6 +58,7 @@ npm run preview  # Menjalankan hasil build secara lokal
 Gunakan akun berikut untuk membuka halaman admin:
 
 | Email | Kata sandi |
+| --- | --- |
 | `john@gmail.com` | `johnd` | - User
 | `admin@furniro.local` | `Admin123!` | - Admin
 
