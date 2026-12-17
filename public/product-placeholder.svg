@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-labelledby="title">
+  <title id="title">No image available</title>
+  <rect width="400" height="320" rx="18" fill="#f7f6f2"/>
+  <rect x="76" y="46" width="248" height="184" rx="14" fill="#fff" stroke="#dedbd3" stroke-width="4"/>
+  <circle cx="145" cy="104" r="16" fill="none" stroke="#a64f35" stroke-width="8"/>
+  <path d="m92 205 67-67 42 39 40-48 67 76" fill="none" stroke="#a64f35" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <text x="200" y="273" fill="#66635d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">NO IMAGE AVAILABLE</text>
+</svg>
