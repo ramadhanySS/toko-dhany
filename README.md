@@ -94,3 +94,10 @@ Setelah login, pengguna admin diarahkan ke `/admin/dashboard`.
 - Login sosial, pemulihan kata sandi, dan pengiriman formulir Contact belum terhubung ke backend.
 - Operasi tambah, ubah, dan hapus produk adalah request demonstrasi ke Fake Store API.
 - Perubahan produk dan transaksi tidak tersimpan permanen di server API.
+
+## Penggunaan Chat Bot
+
+- Jalankan server beckend dengan: 
+    PORT=3002 node --env-file=server/.env ./server/server.js
+- Jalankan Server frontend :
+    npm run dev
